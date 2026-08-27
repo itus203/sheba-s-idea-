@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Life OS — AI Companion</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ===== SIDEBAR ===== -->
+  <nav class="sidebar" id="sidebar">
+    <div class="logo">🧬</div>
+    <button class="nav-item active" data-section="dashboard" title="Dashboard">📊<span class="tooltip">Dashboard</span></button>
+    <button class="nav-item" data-section="expenses" title="Expenses">💸<span class="tooltip">Expenses</span><span class="badge" id="expenseBadge">0</span></button>
+    <button class="nav-item" data-section="dna" title="Financial DNA">🧬<span class="tooltip">Financial DNA</span></button>
+    <button class="nav-item" data-section="goals" title="Goals">🎯<span class="tooltip">Goals</span></button>
+    <button class="nav-item" data-section="pet" title="Pet">🐣<span class="tooltip">Pet</span></button>
+    <button class="nav-item" data-section="nos-spend" title="No-Spend">🔒<span class="tooltip">No-Spend</span></button>
+    <button class="nav-item" data-section="sos" title="SOS">🆘<span class="tooltip">SOS</span></button>
+    <button class="nav-item" data-section="squad" title="Squad">👥<span class="tooltip">Squad</span></button>
+    <button class="nav-item" data-section="campus" title="Campus">🏪<span class="tooltip">Campus</span></button>
+    <button class="nav-item" data-section="story" title="Story">📖<span class="tooltip">Story</span></button>
+    <div class="nav-bottom">
+      <button class="nav-item" id="levelBtn" title="Level">🏆<span class="tooltip">Level</span></button>
+      <button class="nav-item" id="whatifBtn" title="What-If">🔮<span class="tooltip">What-If</span></button>
+    </div>
+  </nav>
+
+  <!-- ===== MAIN ===== -->
+  <div class="main">
+    <header class="header">
+      <div><h1>🧬 Student Life OS</h1><div class="sub">AI-powered financial &amp; wellness companion</div></div>
+      <div class="header-actions">
+        <span class="date-badge" id="dateBadge">📅 Loading…</span>
+        <button class="btn-primary" id="addExpenseBtn">+ Add Expense</button>
+      </div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section class="section active" id="section-dashboard">
+      <div class="grid-2-1">
+        <div class="card"><div class="card-title"><span class="icon">🌟</span> Student Life Score</div>
+          <div class="flex-between" style="gap:12px;flex-wrap:wrap;">
+            <div class="score-ring"><div class="ring" id="scoreRing"><div class="inner" id="scoreNumber">82</div></div><div class="label">Overall Score</div><div class="sub-label" id="scoreLabel">Goal-Oriented Saver</div></div>
+            <div style="flex:1;min-width:140px;">
+              <div class="dna-bar"><span class="label">Financial</span><div class="track"><div class="fill primary" style="width:88%"></div></div><span class="value">88</span></div>
+              <div class="dna-bar"><span class="label">Saving</span><div class="track"><div class="fill green" style="width:76%"></div></div><span class="value">76</span></div>
+              <div class="dna-bar"><span class="label">Study</span><div class="track"><div class="fill primary" style="width:84%"></div></div><span class="value">84</span></div>
+              <div class="dna-bar"><span class="label">Wellness</span><div class="track"><div class="fill gold" style="width:71%"></div></div><span class="value">71</span></div>
+              <div class="dna-bar"><span class="label">Consistency</span><div class="track"><div class="fill green" style="width:91%"></div></div><span class="value">91</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="card"><div class="card-title"><span class="icon">💰</span> Quick Stats</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div class="stat-block"><div class="num" id="dashBalance">৳0</div><div class="lbl">Balance</div></div>
+            <div class="stat-block"><div class="num green" id="dashIncome">৳0</div><div class="lbl">This Month</div></div>
+            <div class="stat-block"><div class="num red" id="dashExpense">৳0</div><div class="lbl">Spent</div></div>
+            <div class="stat-block"><div class="num gold" id="dashSaved">৳0</div><div class="lbl">Saved</div></div>
+          </div>
+          <div class="mini-chart" id="dashChart"></div>
+        </div>
+      </div>
+      <div class="grid-3 mt-12">
+        <div class="card"><div class="card-title"><span class="icon">🐣</span> Your Pet</div>
+          <div class="pet-container"><div class="pet-emoji energetic" id="petEmoji">🐣</div><div class="pet-name" id="petName">Chirpy</div><div class="pet-mood" id="petMood">✨ Energetic &amp; Happy</div>
+            <div class="pet-stats"><span>❤️ <span id="petHealth">92</span>%</span><span>⭐ <span id="petEnergy">88</span>%</span><span>🎯 <span id="petGoal">76</span>%</span></div>
+          </div>
+        </div>
+        <div class="card"><div class="card-title"><span class="icon">🔥</span> No-Spend Streak</div>
+          <div class="no-spend-display"><div class="streak-fire">🔥</div><div class="days" id="noSpendDays">0</div><div class="label">Days of No-Spend</div><button class="btn-gold btn-sm mt-8" id="startNoSpendBtn">Start No-Spend Day</button></div>
+        </div>
+        <div class="card"><div class="card-title"><span class="icon">🏆</span> Level</div>
+          <div class="level-badge"><div class="lv" id="levelNum">1</div><div class="info"><div class="title" id="levelTitle">Beginner</div><div class="xp">XP: <span id="levelXp">0</span> / <span id="levelXpNext">100</span><div class="bar"><div class="fill" id="levelXpBar" style="width:0%"></div></div></div></div></div>
+        </div>
+      </div>
+      <div class="card mt-12"><div class="card-title"><span class="icon">🤖</span> AI Insight</div><div style="font-size:15px;color:var(--text-dim);line-height:1.7;" id="aiInsight">💡 <span class="text-accent">Tip:</span> Your weekend spending is 23% higher than weekdays. Try setting a weekend budget to save ~৳500 more this month!</div></div>
+    </section>
+
+    <!-- EXPENSES -->
+    <section class="section" id="section-expenses">
+      <div class="flex-between mb-12"><h2 style="font-size:22px;">💸 Expenses</h2><button class="btn-primary btn-sm" id="addExpenseBtn2">+ Add</button></div>
+      <div class="card"><div id="expenseList"><div class="text-dim text-center" style="padding:20px 0;">No expenses yet. Add your first!</div></div></div>
+    </section>
+
+    <!-- DNA -->
+    <section class="section" id="section-dna">
+      <h2 style="font-size:22px;margin-bottom:12px;">🧬 Your Financial DNA</h2>
+      <div class="card"><div class="dna-type"><span class="emoji">🧠</span><span id="dnaTypeLabel">Goal-Oriented Saver</span></div>
+        <div style="margin-top:16px;">
+          <div class="dna-bar"><span class="label">Saver</span><div class="track"><div class="fill primary" style="width:72%"></div></div><span class="value">72%</span></div>
+          <div class="dna-bar"><span class="label">Impulse Buyer</span><div class="track"><div class="fill red" style="width:41%"></div></div><span class="value">41%</span></div>
+          <div class="dna-bar"><span class="label">Food Spending</span><div class="track"><div class="fill gold" style="width:68%"></div></div><span class="value">68%</span></div>
+          <div class="dna-bar"><span class="label">Goal Discipline</span><div class="track"><div class="fill green" style="width:84%"></div></div><span class="value">84%</span></div>
+          <div class="dna-bar"><span class="label">Weekend Spending</span><div class="track"><div class="fill red" style="width:77%"></div></div><span class="value">77%</span></div>
+        </div>
+        <div style="margin-top:14px;padding:12px 16px;background:var(--bg-card2);border-radius:10px;font-size:14px;color:var(--text-dim);">🧠 <span class="text-accent">AI Analysis:</span> You're a <strong>Goal-Oriented Saver</strong> with strong discipline. However, weekend spending is a weakness. Consider a "weekend budget" to accelerate your goals.</div>
+      </div>
+    </section>
+
+    <!-- GOALS -->
+    <section class="section" id="section-goals">
+      <div class="flex-between mb-12"><h2 style="font-size:22px;">🎯 Goals</h2><button class="btn-primary btn-sm" id="addGoalBtn">+ New Goal</button></div>
+      <div class="card"><div id="goalList"><div class="text-dim text-center" style="padding:20px 0;">No goals yet. Set your first goal!</div></div></div>
+    </section>
+
+    <!-- PET -->
+    <section class="section" id="section-pet">
+      <h2 style="font-size:22px;margin-bottom:12px;">🐣 Your Pet Companion</h2>
+      <div class="grid-2">
+        <div class="card text-center"><div class="pet-emoji energetic" id="petEmoji2" style="font-size:96px;">🐣</div><div class="pet-name" id="petName2" style="font-size:22px;">Chirpy</div><div class="pet-mood" id="petMood2">✨ Energetic &amp; Happy</div>
+          <div class="pet-stats" style="justify-content:center;gap:24px;"><span>❤️ <span id="petHealth2">92</span>%</span><span>⭐ <span id="petEnergy2">88</span>%</span><span>🎯 <span id="petGoal2">76</span>%</span></div>
+          <div style="margin-top:12px;display:flex;gap:8px;justify-content:center;"><button class="btn-secondary btn-sm" id="petFeedBtn">🍎 Feed</button><button class="btn-secondary btn-sm" id="petPlayBtn">🎮 Play</button></div>
+        </div>
+        <div class="card"><div class="card-title"><span class="icon">💬</span> Pet Says</div><div style="font-size:15px;color:var(--text-dim);line-height:1.7;" id="petMessage">🐣 <span class="text-accent">Chirpy:</span> "You're doing great! Keep saving and I'll grow bigger! 🌱"</div><div style="margin-top:16px;padding:12px 16px;background:var(--bg-card2);border-radius:10px;font-size:13px;color:var(--text-dim);"><span class="text-gold">⭐ Pet Evolution:</span> <span id="petEvolution">Level 2 — Sprout</span></div></div>
+      </div>
+    </section>
+
+    <!-- NO-SPEND -->
+    <section class="section" id="section-nos-spend">
+      <h2 style="font-size:22px;margin-bottom:12px;">🔒 No-Spend Mode</h2>
+      <div class="grid-2">
+        <div class="card text-center"><div style="font-size:64px;">🔥</div><div style="font-size:48px;font-weight:800;color:var(--gold);" id="noSpendDays2">0</div><div class="text-dim">Days of No-Spend</div><button class="btn-gold mt-8" id="startNoSpendBtn2">Start No-Spend Day</button><button class="btn-secondary btn-sm mt-8" id="resetNoSpendBtn" style="display:inline-block;">Reset</button></div>
+        <div class="card"><div class="card-title"><span class="icon">🏅</span> No-Spend History</div><div id="noSpendHistory"><div class="text-dim text-center" style="padding:12px 0;">No history yet.</div></div></div>
+      </div>
+    </section>
+
+    <!-- SOS -->
+    <section class="section" id="section-sos">
+      <h2 style="font-size:22px;margin-bottom:12px;">🆘 Financial SOS</h2>
+      <div class="grid-2">
+        <div class="card"><div class="card-title"><span class="icon">📋</span> Emergency Budget</div><div id="sosBudget"><div class="sos-budget-item"><span>🍔 Food</span><span class="amt">৳600</span></div><div class="sos-budget-item"><span>🚗 Transport</span><span class="amt">৳300</span></div><div class="sos-budget-item"><span>📱 Mobile</span><span class="amt">৳100</span></div><div class="sos-budget-item"><span>🆘 Emergency</span><span class="amt">৳200</span></div><div class="sos-total"><span>Total</span><span>৳1,200</span></div></div></div>
+        <div class="card"><div class="card-title"><span class="icon">🆘</span> Run SOS</div><div style="font-size:14px;color:var(--text-dim);margin-bottom:12px;">Tell us your situation and we'll build a survival budget.</div><label style="font-size:13px;color:var(--text-dim);">How much money do you have left?</label><input type="number" id="sosAmount" placeholder="e.g. 1200" style="width:100%;padding:10px 14px;border-radius:10px;background:var(--bg-card2);border:1px solid var(--border);color:#fff;font-size:14px;margin-bottom:8px;"><label style="font-size:13px;color:var(--text-dim);">Days remaining</label><input type="number" id="sosDays" placeholder="e.g. 8" style="width:100%;padding:10px 14px;border-radius:10px;background:var(--bg-card2);border:1px solid var(--border);color:#fff;font-size:14px;margin-bottom:12px;"><button class="btn-red w-full" id="sosRunBtn">🚨 Generate SOS Budget</button></div>
+      </div>
+    </section>
+
+    <!-- SQUAD -->
+    <section class="section" id="section-squad">
+      <h2 style="font-size:22px;margin-bottom:12px;">👥 Squad Saving</h2>
+      <div class="grid-2">
+        <div class="card"><div class="card-title"><span class="icon">🎯</span> Dhaka Tour Fund</div><div style="font-size:14px;color:var(--text-dim);">Target: ৳10,000</div><div style="margin:8px 0 12px;"><div class="progress-track" style="height:8px;background:var(--bg-card2);border-radius:8px;overflow:hidden;"><div class="fill" style="width:53%;background:linear-gradient(90deg,var(--primary),var(--accent));height:100%;border-radius:8px;"></div></div><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-dim);"><span>৳5,300 raised</span><span>53%</span></div></div><div id="squadList"><div class="squad-member"><span class="name">👤 Salman</span><span class="saved">৳2,000</span></div><div class="squad-member"><span class="name">👤 Rahim</span><span class="saved">৳1,800</span></div><div class="squad-member"><span class="name">👤 Karim</span><span class="saved">৳1,500</span></div><div class="squad-member" style="border-bottom:none;"><span class="name" style="color:var(--accent);">🏆 Top Saver</span><span class="saved" style="color:var(--gold);">Salman</span></div></div></div>
+        <div class="card"><div class="card-title"><span class="icon">🏅</span> Squad Leaderboard</div><div style="display:flex;flex-direction:column;gap:4px;"><div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border);font-size:14px;"><span>🔥 Longest Streak</span><span class="text-gold">Salman — 12 days</span></div><div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border);font-size:14px;"><span>💰 Most Consistent</span><span class="text-green">Rahim — 92%</span></div><div style="display:flex;justify-content:space-between;padding:4px 0;font-size:14px;"><span>🏆 Top Saver</span><span class="text-gold">Salman — ৳2,000</span></div></div></div>
+      </div>
+    </section>
+
+    <!-- CAMPUS -->
+    <section class="section" id="section-campus">
+      <h2 style="font-size:22px;margin-bottom:12px;">🏪 Campus Economy</h2>
+      <div class="card"><div class="card-title"><span class="icon">🔥</span> Campus Deals Near You</div><div id="campusDeals"><div class="deal-item"><div class="info"><div class="name">🍛 Student Lunch</div><div class="desc">Campus cafeteria — 200m away</div></div><div class="price">৳80</div></div><div class="deal-item"><div class="info"><div class="name">📚 Used Books</div><div class="desc">Library exchange — 50% off</div></div><div class="price">৳150</div></div><div class="deal-item"><div class="info"><div class="name">🖨️ Printing</div><div class="desc">Dept. lab — per page</div></div><div class="price">৳2</div></div><div class="deal-item"><div class="info"><div class="name">🚌 Transport</div><div class="desc">Student bus pass — monthly</div></div><div class="price">৳400</div></div></div><div style="margin-top:10px;padding:10px 14px;background:var(--bg-card2);border-radius:10px;font-size:13px;color:var(--text-dim);">💡 <span class="text-accent">AI Tip:</span> You can save ~৳600/month by switching to campus lunch instead of ordering in.</div></div>
+    </section>
+
+    <!-- STORY -->
+    <section class="section" id="section-story">
+      <h2 style="font-size:22px;margin-bottom:12px;">📖 Your Month in One Story</h2>
+      <div class="card"><div id="storyContainer"><div class="story-card"><div class="head"><span class="title">📆 August Financial Story</span><span class="date">Aug 2026</span></div><div class="body">💰 You received: <span class="highlight">৳8,000</span><br>💸 You spent: <span class="highlight red">৳6,450</span><br>💾 You saved: <span class="highlight green">৳1,550</span><br><br>🏆 <span class="highlight green">Your wins</span><br>🔥 12-day saving streak<br>🎯 Goal progressed 18%<br>🍔 Food spending decreased 11%<br><br>⚠️ <span class="highlight red">Your weakness</span><br>Weekend spending increased 23%<br><br>🤖 <span class="text-accent">AI says:</span> "Next month, if you control weekend spending, you could save approximately <span class="highlight green">৳500</span> more."</div></div></div></div>
+    </section>
+  </div>
+
+  <!-- ===== MODAL ===== -->
+  <div class="modal-overlay" id="modalOverlay"><div class="modal"><button class="close" id="modalClose">✕</button><h2 id="modalTitle">Add Expense</h2><div id="modalBody"></div></div></div>
+
+  <!-- ===== TOAST ===== -->
+  <div class="toast" id="toast"><div class="title" id="toastTitle">✨ Done</div><div class="body" id="toastBody">Action completed.</div></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
